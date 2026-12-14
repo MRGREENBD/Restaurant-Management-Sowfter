@@ -1,0 +1,20 @@
+RAISA 1.3.3-pro verification (source release candidate)
+PASS node --check app/src/main/assets/app.js
+PASS Java syntax parser: 43 Java sources (syntax only, not Android type checking)
+PASS javac/java TransferRulesTest and RolePolicyTest: actual pure Java policy, six directions, lifecycle gates, money arithmetic, partial/paid protections, KOT markers, role limits
+PASS tests/v133_sql.py: actual SQL schema and kitchen selection query, table uniqueness and release, duplicate operation rollback, per-order FIFO and quick_check
+PASS tests/schema_test.py: actual schema/constraints and rollback
+PASS tests/table_lifecycle_test.py: table uniqueness, release, queue counter, rollback
+PASS tests/print_expiry_test.py: deadline, both roles, recovery, late claim, original records preserved (query extractor adapted to FIFO SQL)
+PASS tests/print_history_test.py: history, expiry and linked retry model
+PASS tests/receipt_queue_test.py: receipt queue and transaction model, stale bills, duplicate operation
+PASS tests/sync_queue_test.py: existing actual queue SQL FIFO/scope/rejected records
+PASS tests/paid_visibility_test.py: prepaid live visibility and history
+PASS tests/order_priority_test.py: actual order/history SQL and modeled visibility
+PASS tests/ui_v133_services.py: Chromium, mock Native bridge, 90 layouts/themes/width-font combinations; true mouse hold >500ms and normal tap; motion cancellation; centered content-size modal; visibility; all six transfer request payloads; role gating; bilingual server-settings payload and nav
+PASS tests/ui_v133_about.py: 30 theme/viewport/font combinations, 5 signed-in roles, signed-out, both languages, copy success/failure mock, Escape/back
+PASS tests/ui_v127_delivery.py: 20 delivery layouts, config and fee payload
+PASS tests/ui_v128_history.py: 18 layout/font/width combinations and history settings
+PASS tests/ui_v129_unified.py: 60 history + 60 confirmation layouts, selected contrast, 15 custom accents
+PASS tests/ui_v126_custom.py: 54 confirmation combinations, quantity editor, payment payload and cancel
+NOT EXECUTED: actual APK assembleDebug/full Android compilation; Android runtime/SQLite engine integration; real devices, host-client discovery and sync, physical printing, native clipboard. No exact-once paper-delivery guarantee.

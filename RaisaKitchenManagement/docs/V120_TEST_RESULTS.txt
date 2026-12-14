@@ -1,0 +1,8 @@
+PASS node --check app/src/main/assets/app.js
+PASS ui_v120_layout_contrast.py (200 layout combinations; size-card contrast and repeated taps)
+PASS ui_v119_final_pay.py (full outstanding, cash tender and bKash-only reference)
+PASS ui_v117_payment_colors.py (10 themes, split method selection)
+PASS ui_v119_cross_platform.py (mock navigation and payment regression)
+PASS ui_v116_quick.py (quantity, discount and settings regression)
+PASS schema_test.py (SQLite schema and integrity)
+NOT RUN Android APK compilation, physical Android WebView/device testing, actual printer/server integration. Linux not rebuilt.

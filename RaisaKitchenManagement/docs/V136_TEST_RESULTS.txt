@@ -1,0 +1,56 @@
+RAISA 1.3.6 restaurant-only maintenance verification
+PASS: JavaScript syntax (node --check); Java syntax parser, 44 production Java files (not typechecked).
+PASS: v136_retirement_source.py: removed feature source checks, obsolete request gate, version/cache guards, unchanged schema, legacy/restaurant records coexist (desktop model).
+history_access_test: exit 0
+PASS: actual server Access policy, paid receipt reprint and PDF denied to waiter/kitchen; active waiter bill allowed; individual permissions honored
+order_counts_test: exit 0
+PASS: actual Java OrderCounts grouping and merging, zero/partial/paid/cancelled/unknown and type totals
+order_priority_test: exit 0
+PASS: actual order/history SQL priority, >300 active orders, prepaid live orders outside history window; full history retained (state filtering modeled)
+paid_visibility_test: exit 0
+PASS: live candidate SQL includes prepaid orders, excludes cancelled; all 12 history records retained.
+print_expiry_test: exit 0
+PASS: 60-minute boundary, both printer roles, offline restart, late claim/retry blocked, terminal jobs retained, orders intact
+print_history_test: exit 0
+PASS: expiry retains all original payloads, attempts and error text; active/history split and linked retry model
+receipt_queue_test: exit 0
+PASS: source queue SQL + SQLite transaction model: all services, print/no print, stale bill cancellation, unchanged KOT/refund, duplicate operation and stale revision rejection
+retired_data_test: exit 0
+PASS: 26 retirement compatibility assertions (actual RetiredData, JSON boundary doubles)
+schema_test: exit 0
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+sync_queue_test: exit 0
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+table_lifecycle_test: exit 0
+PASS: unpaid table uniqueness, release on paid, counter storage by day and transaction rollback (desktop SQLite)
+ui_v125_payment_dispatch: exit 0
+PASS: all six method × print/no-print combinations, full outstanding amount after prior payment for Cash, bKash and Card; Cash tender; bKash reference only; SVG icons (mock bridge)
+ui_v127_delivery: exit 0
+PASS: 20 delivery fee layouts, admin save, fixed/waive/free threshold, manual validation, saved fee, pickup isolation, and order fee payload (Chromium mock bridge).
+ui_v128_history: exit 0
+PASS: 18 layout/width/font combinations; all 3 design settings save and preview; zero methods hidden, mixed and nonzero change shown, visibility, history pagination screen (mock bridge).
+ui_v133_about: PASS output observed; encompassing parallel tool call timed out before exit status was collected.
+PASS: 30 About theme/viewport/font combinations, 5 signed-in roles + signed-out, English/Bangla, both local copy requests, copy rejection, Escape and Android-back handler (mock Native bridge).
+ui_v134_dining: PASS output observed; encompassing parallel tool call timed out before exit status was collected.
+PASS: 90 layout/theme/viewport combinations; true 650ms long press, normal tap, drag cancel, centered modal, visibility, six transfer request payloads, role gate, bilingual settings. Native bridge mocked.
+ui_v136_retirement: exit 0
+PASS: 5 role menus, obsolete saved page rejection, legacy navigation filtering, menu access, dining grid and no retired feature calls
+v08_migration_test: exit 0
+PASS: schema 3→4 role migration preserves users, orders, operations and print jobs; cashier accepted
+v09_session_test: exit 0
+PASS: persistent hashed token row after database reopen, explicit user session revocation (SQLite model)
+v110_drawer_test: exit 0
+PASS: drawer expiry does not affect receipt; all original records retained.
+v112_policy_flow_test: exit 0
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+v113_navigation_test: exit 0
+PASS: actual NavigationSettings defaults, reorder, validation, bounds, duplicate/unknown rejection and persistence read (boundary doubles)
+v114_kot_access_test: exit 0
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+v116_quick_policy_test: exit 0
+PASS: actual QuickPolicy class with JSON/storage doubles ? enabled payment rules, exact fixed/percentage discount, max and type limits
+v118_source_test: exit 0
+PASS: source assertions for short receipt queue, optional fields, internal ID omission, LAN check and saved TLS pin; not Android rendering or network integration
+v133_sql: exit 0
+PASS: SQLite table uniqueness, atomic table release, same-operation rollback, per-order kitchen FIFO and integrity; exact schema/query, not Android Engine.
+NOT RUN: full Android SDK/Gradle build, native device/DB/LAN/notification/printer tests, soak/recovery; older unrelated tests not all rerun. No production certification.

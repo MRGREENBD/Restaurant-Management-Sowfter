@@ -1,0 +1,13 @@
+v1.1.5 test results (selected tests, not full Android certification)
+PASS JavaScript syntax (node --check).
+PASS Java syntax parse: 38 source files; no Android type checking.
+PASS XML parse.
+PASS standalone Java PaymentMath: cash change, partial amounts, noncash exact tender, Card over/under-tender rejection and card-number-like reference rejection.
+PASS tests/ui_v115_premium.py: Chromium mock bridge, header theme icon, font in settings only, 160% responsive view, bKash 300 + Card 200 + Cash 350 against 850 BDT due, cash tender 400, reference, variant grid and 5-item quantity grid.
+PASS tests/ui_v114_kot.py: KOT management, historical review, permission restrictions, edit/pay/print/close (mock bridge).
+PASS tests/ui_v113_touch.py: layout reorder, sync, font setting relocation, cash/bKash amount field, table transfer, 360px 160% viewport (mock bridge; updated expectations for new UI).
+PASS tests/ui_v112_live.py: live order sorting, rider cash request, pickup completion, display settings, waiter grants (mock bridge).
+PASS tests/ui_receipt_choices.py: role checks, payment and print/no-print request payloads (mock bridge).
+PASS tests/schema_test.py, tests/table_lifecycle_test.py, tests/receipt_queue_test.py, tests/print_history_test.py: desktop SQLite/source model.
+Card report and shift integration reviewed in source; not run against Android database or real payment provider.
+Not run: Android Gradle APK build, device performance, physical printer/payment terminal, full network/backup restore or all old regression scripts.

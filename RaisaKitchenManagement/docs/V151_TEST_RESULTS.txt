@@ -1,0 +1,7 @@
+RAISA 1.5.1-pro build 65 — source-tested RC
+PASS 501 receipt model assertions; PASS 709 kitchen model assertions (JVM boundary doubles).
+PASS 20 KOT UI combinations (2 designs x 2 paper widths x 5 states), matching configured width, notes, quantity position, calibration save and mini receipt layout; 10 A–E customer receipt previews (Chromium, mocked Native).
+PASS source verification script: remote policies/access, driver/catalog/history, customer address/management, print profile, XLSX, WhatsApp, queue SQL, retired handlers/schema, JS syntax; 59 Java files syntax parsed (not full Android typecheck).
+PASS header three modes, customer number, historical receipt routing; whole size-card quantity editor; seven order list styles/40 viewport-theme checks (mock Native).
+PARTIAL older ui_v146: pickup and navigation sections passed, remainder interrupted by Playwright pipe error/time limit; not a completed pass.
+BLOCKED APK compilation: Android SDK Platform 35 unavailable. Physical USB/Bluetooth/LAN printer, native raster/PDF rendering, and real server/client network tests not performed. Do not label production certified.

@@ -1,0 +1,40 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+# Signing keys, credentials and runtime data
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+secrets/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+backups/
+*.apk
+*.aab
+*.apks
+# Temporary outputs
+*.class
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+"""Chromium + mock native bridge. Tests UI payloads, not Android server or camera."""
+from pathlib import Path
+import ast
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]/'app/src/main/assets'
+old=ast.parse(Path(__file__).with_name('ui_smoke.py').read_text())
+mock=next(ast.literal_eval(x.value) for x in old.body if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='MOCK' for t in x.targets))
+mock=mock.replace("case 'login':r={ok:true,role:'ADMIN',name:'admin'};break;", "case 'resume':r=window.resumeIdentity||{ok:true,signedIn:false};break;case 'login':r={ok:true,role:window.testRole||'ADMIN',name:'tester',user:'u'};break;case 'permissions':db.users.find(u=>u.id===q.id).permissions=q.permissions;break;")
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ def start(setup):
+  page=b.new_page(viewport={'width':390,'height':844});page.set_default_timeout(5000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept());page.set_content('<div id="app"></div><div id="toast"></div>');page.add_style_tag(content=(ROOT/'style.css').read_text());page.evaluate(mock);page.evaluate(setup);page.evaluate((ROOT/'app.js').read_text());return page,errors
+ def login(page):page.locator('#username').fill('tester');page.locator('#password').fill('abc');page.locator('#login button').click();page.locator('nav').wait_for()
+ page,errors=start("()=>{db.users=[{id:'w',username:'waiter',role:'WAITER',disabled:false,profile:{}}];db.services={DINE_IN:true,PICKUP:true,DELIVERY:true}}")
+ print('admin login',flush=True);login(page);print('admin menu',flush=True);page.locator('nav [data-id=menu]').click();page.locator('#item [name=name]').fill('Mineral water');page.locator('#item [name=category]').select_option('C1');page.locator('#productType').select_option('DRINKS')
+ print('drinks selected',flush=True)
+ for name,price in [('500 ml','15'),('1 Liter','25'),('Can','40')]:
+  row=page.locator('.variant-row').filter(has=page.locator(f'[data-vname][value="{name}"]'));row.locator('[data-vprice]').fill(price)
+ print('sizes filled',flush=True);page.locator('[data-action=addVariant]').click();row=page.locator('.variant-row').last;row.locator('[data-vname]').fill('750 ml');row.locator('[data-vprice]').fill('20');page.locator('#item button:not([type])').click();page.get_by_text('Mineral water',exact=True).wait_for();water=page.evaluate("db.items.find(i=>i.name==='Mineral water').id")
+ print('item saved',flush=True);assert page.evaluate("db.items.find(i=>i.name==='Mineral water').variants.find(v=>v.name==='1 Liter').price")==2500
+ page.locator('nav [data-id=dining]').click();page.locator('[data-action=tableOpen][data-id=T1]').click();sel=page.locator('#portion-'+water);assert sel.locator('option').count()==4;assert sel.locator('option[value=quarter]').count()==0;sel.select_option('1 Liter');page.locator('[data-action=add][data-id="'+water+'"]').click();assert '৳25.00' in page.locator('.total').inner_text();page.locator('[data-action=submit]').click();page.wait_for_function('window.lastOrder?.items[0]?.portion==="1 Liter"');assert page.evaluate('window.lastOrder.items[0].price')==2500
+ print('order saved',flush=True);page.locator('nav [data-id=users]').click();page.locator('[data-action=userPermissions][data-id=w]').click();form=page.locator('#permissionForm');assert form.locator('[name=CLOSE]').is_disabled();assert form.locator('[name=PAY]').is_disabled();assert form.locator('[name=PICKUP]').is_disabled();form.locator('[name=PDF_SHARE]').uncheck();form.locator('[name=VIEW_OTHERS]').check();form.locator('button:not([type])').click();page.wait_for_function("calls.some(c=>c.action==='permissions')");assert page.evaluate("db.users[0].permissions.PDF_SHARE===false && db.users[0].permissions.VIEW_OTHERS===true && db.users[0].permissions.CLOSE===false");assert not errors,errors;page.close()
+ print('permissions saved',flush=True);page,errors=start("()=>{window.testRole='WAITER';window.resumeIdentity={ok:true,signedIn:true,role:'WAITER',user:'u',name:'Waiter'};db.permissions={DINING:true,CREATE:true,MODIFY:true,VIEW_OTHERS:false,MODIFY_OTHERS:false,HISTORY:true,BILL_REQUEST:true,BILL_PRINT:true,PDF_SHARE:true,PDF_SAVE:true,PDF_PRINT:true};db.orders=[{id:'o',type:'DINE_IN',status:'ACTIVE',owner:'u',table:'T1',tableName:'Table 1',total:15000,revision:1,currency:'BDT',items:[],created:Date.now()}]}")
+ page.locator('nav').wait_for();assert page.locator('#login').count()==0;assert page.locator('nav [data-id=pickup], nav [data-id=delivery]').count()==0;page.locator('nav [data-id=orders]').click();assert page.locator('[data-action=edit]').count()==1;assert page.locator('[data-action=bill]').count()==1;assert page.locator('[data-action=sharePdf]').count()==1;assert page.locator('[data-action=closeOrder], [data-action=pay]').count()==0
+ page.evaluate('db.permissions.PDF_SHARE=false');page.locator('[data-action=refresh]').click();page.wait_for_function("!document.querySelector('[data-action=sharePdf]')");assert not errors,errors;page.close()
+ # first-time client pairing camera action only (not camera hardware)
+ print('resume tested',flush=True);camera=mock.replace("mode:'HOST',initialized:true", "mode:'',initialized:false")
+ page=b.new_page();page.set_default_timeout(5000);page.set_content('<div id="app"></div><div id="toast"></div>');page.evaluate(camera);page.evaluate((ROOT/'app.js').read_text());page.locator('[data-action=client]').click();page.locator('[data-action=pairingCamera]').click();page.wait_for_function("calls.some(c=>c.action==='pairingCamera')");page.close();b.close()
+print('PASS: custom drink variants, BDT order payload, permission editor/locked roles, persistent-resume UI, live permission refresh, camera action (mock bridge)')

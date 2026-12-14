@@ -1,0 +1,11 @@
+RAISA 1.3.7 source verification
+PASS - DriverOps JVM 28 assertions (actual DriverOps/J/RolePolicy; SQLite, JSON and Engine boundary doubles)
+PASS - Chromium Driver UI: 30 layouts (10 themes x 3 widths/font combinations), compact/expanded items and amounts, driver-only navigation, offline cancellation & completion payloads, pending cancellation protection, cashier approval inbox (mock Native bridge)
+PASS - desktop SQLite schema (11 statements), foreign keys, active table uniqueness, duplicate operation protection, rollback and quick_check
+PASS - desktop SQLite model of schema 4 to 5 role migration, retains orders, users, operation IDs, login sessions, pending queue, foreign key/integrity checks
+PASS - desktop SQLite pending FIFO and scope isolation, skips 25 rejected rows
+PASS - retirement regression: 26 assertions (actual RetiredData class with JSON doubles); 5 original role UI menus, legacy nav filtering, dining grid, no retired feature calls
+PASS - Java syntax parse, 45 Android source files (not Android typechecking)
+PASS - node --check app.js
+NOT COMPLETED - older full Dining, Payment, Delivery, History browser regression group exceeded execution limit
+NOT RUN - Android compile/APK, device install, actual LAN and offline reboot integration, physical printer, background notification, prolonged production use (SDK/device unavailable).

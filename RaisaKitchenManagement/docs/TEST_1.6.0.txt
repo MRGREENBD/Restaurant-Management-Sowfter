@@ -1,0 +1,37 @@
+RAISA v1.6.0-pro / Build 74 — validation report
+
+New tests executed successfully:
+- tests/v160_print_sql.py: production bulk UPDATE executed in desktop SQLite; 106 eligible jobs cancelled (including beyond first 100); second execution cancels zero; SENDING, sent, expired and old cancelled rows preserved; payment row unchanged; actor audit text; role/permission/confirmation guards source checked.
+- tests/ui_v160.py: Chromium, mocked native bridge; 20 layouts (5 widths x 2 languages x 2 font sizes), top banner position and dismiss, equal-height toolbar actions, persistent details, confirmed bulk dispatch, remaining SENDING job, disabled empty action, backup precheck and cashier restriction. No JS errors.
+- tests/v159_backup_sql.py: desktop SQLite restore/rollback, session revocation and business reset model.
+- tests/ui_v159.py: 24 new-order layouts, action/payment/home-tab visibility, backup center. No JS errors.
+- tests/ui_v153_selection.py: selection/context menu, touch input and keyboard behavior.
+- tests/ui_v152_kds.py: compact monitor, ready-only workflow, revision, auto removal, full view, offline and four screen widths.
+- scripts/verify-source.sh: exited 0; full output below.
+
+Limitations: Java parsing does not typecheck Android APIs. No Android SDK/build or real Android native banner, backup restore, printer transport, or multi-device integration test performed. Browser uses mock bridge; SQL tests use desktop SQLite. Actual physical delivery of print jobs cannot be guaranteed by these tests. No claim of full stable release. Existing role permission and push logout limitations unchanged.
+
+Source verification output:
+PASS: 39 RemotePolicy assertions (actual class)
+PASS: 21 RemoteAccess assertions (actual class, mocked Android preferences and transport)
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles)
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles)
+PASS: 29 v1.4.4 history/export/staff delivery assertions (boundary doubles)
+PASS: 21 Customer address assertions (actual Customers, in-memory DB boundary)
+PASS: 27 pickup / print profile assertions (JVM stubs)
+PASS: 27 customer management assertions (actual logic, in-memory DB boundary)
+PASS: 7 XLSX round-trip/security assertions (real ZIP/XML, JSON boundary double)
+PASS: 10 WhatsApp receipt text assertions (actual formatter, payment/render boundary doubles)
+PASS: 501 receipt migration, layout, quantities, currency and accounting assertions (actual model; label/date boundary doubles)
+PASS: 709 kitchen migration, state warnings, row counts, quantities, notes, calibration and no-price assertions
+PASS: actual new Java model classes with in-memory Android/JSON boundary doubles: grants, bulk eligibility and revision/idempotency, settled product totals/filter, session list/revoke/retry protection
+PASS: 2258 actual Java catalog/price/display model assertions (in-memory JSON/storage doubles)
+PASS: v5 → v6 users migration SQL preserves orders, users, pending, sessions and operation IDs; new MENU_DISPLAY role; FK/integrity (desktop SQLite)
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+PASS: workflow event keys, 100 repeat polls, simulated ledger reload, new revision, independent bill reminder timing
+PASS: monitor inbox one event, 100 repeated snapshots, offline/reconnect, clear, modified revision, ready and removal
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards, updated schema and legacy/restaurant records coexist (desktop model)
+Java syntax parsed: 66 files (not typechecked)

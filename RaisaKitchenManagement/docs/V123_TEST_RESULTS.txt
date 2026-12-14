@@ -1,0 +1,4 @@
+PASS: 24 dropdown selections across English/Bangla, global duplicate-trigger checks, expense save payload, table/product/payment grids.
+PASS: full outstanding amount after prior payment for Cash, bKash and Card; Cash tender; bKash reference only; SVG icons (mock bridge)
+JavaScript syntax PASS
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS

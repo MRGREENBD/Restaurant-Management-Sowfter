@@ -1,0 +1,13 @@
+RAISA v1.4.4 source verification
+PASS RemotePolicy: 39 assertions
+PASS RemoteAccess: 21 assertions (mock Android preferences/transport)
+PASS DriverOps: 68 assertions (boundary doubles)
+PASS CatalogOps: 19 assertions (boundary doubles)
+PASS new history/export/staff delivery: 29 assertions (boundary doubles)
+PASS Customer address: 21 assertions
+PASS actual Access/RolePolicy test against boundary doubles
+PASS SQLite queue and legacy schema model
+PASS JavaScript syntax
+PASS Java parse: 50 source files (syntax only)
+PASS Chromium mock Native: shared history and Sales Overview, filter, colored selection, detail, selected export payload, staff completion button; 40 theme/viewport layout checks.
+Combined verify-source.sh timed out after its SQLite tests; Java syntax was run separately successfully. No Android build/typecheck, device/printer, real network or full regression suite. CSV/XLSX smoke test checks creation and worksheet ZIP entry; actual spreadsheet application rendering and Android PDF rendering remain unverified.

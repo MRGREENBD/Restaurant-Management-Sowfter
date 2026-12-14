@@ -1,0 +1,9 @@
+v1.1.2 verification in desktop development environment
+PASS: tests/ui_v112_live.py (Chromium mock bridge: live filters/sort, rider payment payload, active removal, pickup, KOT, settings, permissions, transfer)
+PASS: tests/v112_policy_flow_test.sh (actual Java OrderFlow, Access, RolePolicy with boundary doubles, 20-minute boundary, legacy timestamp, default hidden delivery, permission checks)
+PASS: tests/history_access_test.sh (actual Access and RolePolicy with doubles)
+PASS: tests/RolePolicyTest.java (actual RolePolicy)
+PASS: schema_test.py, sync_queue_test.py, print_expiry_test.py, print_history_test.py, receipt_queue_test.py, table_lifecycle_test.py, paid_visibility_test.py (desktop SQLite / source SQL)
+PASS: ui_v110_pro.py, ui_v111_diagnostics.py, ui_history_quantity.py, ui_receipt_choices.py, ui_print_history.py, ui_v102_discovery.py (Chromium mock bridge)
+PASS: Java syntax (37 source files, not full typecheck), JavaScript syntax
+NOT TESTED: native Android APK build, real hardware and multi-device networking, physical receipts, full data restore, production load/security audit. No claim of zero bugs.

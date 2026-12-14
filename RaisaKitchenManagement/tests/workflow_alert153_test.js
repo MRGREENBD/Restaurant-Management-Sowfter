@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync('app/src/main/assets/app.js','utf8');
+const code=src.slice(src.indexOf('let kds152Filter='),src.indexOf('\nfunction kdsSettings152'));
+vm.runInNewContext(code+`
+let session={role:"KITCHEN"},permit=()=>true,kitchenVisible=o=>o.status==='ACTIVE';
+const a={id:'o',queue:'1',status:'ACTIVE',kitchen:'QUEUED',kitchenEventId:'e1',kotRevision:1};
+const snapshot=(orders,online=true)=>({orders,online,presentation:{kdsAlerts:true}});
+kdsObserve152({},snapshot([]),true);
+kdsObserve152({},snapshot([a]),true);assert.equal(kds152Log.length,1);
+for(let i=0;i<100;i++)kdsObserve152({},snapshot([a]),true);assert.equal(kds152Log.length,1);
+kdsObserve152({},snapshot([],false),true);kdsObserve152({},snapshot([a]),true);assert.equal(kds152Log.length,1);
+kds152Log=[];kdsObserve152({},snapshot([a]),true);assert.equal(kds152Log.length,0);
+const b={...a,kitchenEventId:'e2',kotRevision:2};kdsObserve152({},snapshot([b]),false);assert.equal(kds152Log.length,1);assert.match(kds152Log[0],/Modified/);
+kdsObserve152({},snapshot([b]),true);assert.equal(kds152Log.length,1);
+kdsObserve152({},snapshot([{...b,kitchen:'READY'}]),true);assert.equal(kds152Log.length,2);
+kdsObserve152({},snapshot([]),true);kdsObserve152({},snapshot([]),true);assert.equal(kds152Log.length,3);
+session={role:'ADMIN'};kdsObserve152({},snapshot([a]),true);assert.equal(kds152Log.length,0);
+for(let i=0;i<100;i++)kdsObserve152({},snapshot([{...a,kitchenEventId:'admin-'+i}]),true);assert.equal(kds152Log.length,0);assert.equal(kds152LogOpen,false);
+session={role:'KITCHEN'};kdsObserve152({},snapshot([a]),true);kdsObserve152({},snapshot([b]),true);assert.equal(kds152Log.length,1);
+`,{assert});
+console.log('PASS: monitor inbox one event, 100 repeated snapshots, offline/reconnect, clear, modified revision, ready and removal');

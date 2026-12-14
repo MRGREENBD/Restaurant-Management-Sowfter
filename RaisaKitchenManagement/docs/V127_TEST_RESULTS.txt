@@ -1,0 +1,6 @@
+PASS: shared Java engine + real SQLite: disabled, fixed, stale/missing fee, food discount, waiver, pickup isolation, free threshold, manual validation, unauthorized staff, old fee preservation, mixed payment, settled delivery/food report, food VAT, COD cash and receipt payload, and integrity.
+PASS: 20 delivery fee layouts, admin save, fixed/waive/free threshold, manual validation, saved fee, pickup isolation, and order fee payload (Chromium mock bridge).
+PASS: 54 custom confirmation combinations; three admin settings saves with live preview; cash cancel sends no payment, confirm print sends exact amount once; long press +/−, update, cancel, zero removal, masked input and back; no native browser dialogs (mock bridge).
+Java syntax parsed: 40 files (not Android typechecked); Node --check PASS.
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+Android APK compilation, actual mobile WebView, physical printer/PDF rendering, Android network sync and backup/restore not tested.

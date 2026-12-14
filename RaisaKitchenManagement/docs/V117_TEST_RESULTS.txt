@@ -1,0 +1,16 @@
+v1.1.7 validation performed in this environment
+PASS Node syntax check (app.js)
+PASS Java parser: 39 production Java files; syntax only, not Android type-check
+PASS AndroidManifest.xml XML parsing
+PASS DiscoveryIdentityTest: pairing code and subnet broadcast math (compiled and run with javac)
+PASS DiscoveryFallbackTest: bounded unicast targets and subnet boundaries (compiled and run with javac)
+PASS ui_v117_payment_colors.py: actual computed CSS for all 10 themes and custom accent, selected state, checkmark, split dialog and stale input clearing (Chromium mock bridge)
+PASS ui_v102_discovery.py: onboarding, version filter, code, manual pairing, reconnection (Chromium mock bridge)
+PASS ui_v116_finance.py: split, tender/change, historical refund, cancellation (Chromium mock bridge)
+PASS ui_v116_quick.py: Settings search, payment methods and discount, repeated size taps, 160% font (Chromium mock bridge)
+PASS ui_v114_kot.py: KOT review and permission regression (Chromium mock bridge)
+PASS ui_v112_live.py: active sorting, delivery, pickup, KOT, display, permissions, transfer (Chromium mock bridge). First run failed because v1.1.6 had hidden the form in a collapsed Settings category; test updated to open that category and rerun successfully.
+PASS v116_quick_policy_test.sh: QuickPolicy with test doubles
+PASS schema_test.py: SQLite integrity and uniqueness
+PASS sync_queue_test.py: FIFO and scope isolation
+NOT TESTED: complete Android compilation, physical Android Wi-Fi or hotspot discovery, TLS handshake with devices, printer, real payment hardware.

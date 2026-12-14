@@ -1,0 +1,13 @@
+RAISA 1.4.1-pro — executed tests
+PASS: 120 login and 120 order action layout/theme/viewport cases; connection controls, local language/theme/about, tooltip, Admin design save/preview, waiter restriction (Chromium mock native bridge). Full test rerun completed after batching browser assertions.
+PASS: DELIVERY and PICKUP exact match, multiple address choices, Bengali digits, manual address, phone change clears old GPS, new number, continue (Chromium mock bridge).
+PASS: 15 Customer address assertions (actual Customers, in-memory DB/JSON boundary): legacy phone match, cross-service lookup, dedup, isolation, denied roles, max 20.
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles).
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles).
+PASS: 46 Java source files syntax parse, not Android typecheck.
+PASS: JavaScript syntax.
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards and legacy/restaurant records coexist (desktop model).
+PASS: v4 to v5 role migration preserves users, orders, operation IDs, sessions and pending queue; FK/integrity checks (desktop SQLite).
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation.
+PASS: schema 11 statements, foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check (desktop SQLite).
+Earlier full UI run timed out; optimized full rerun passed. No actual Android APK compilation, real server/Android integration, physical printer test, LAN/offline multi-device run, or long-term soak test. Prior V140_SCOPE open items remain open. See V141_RELEASE.md.

@@ -1,0 +1,45 @@
+RAISA 1.7.1-pro / build 85
+Actual test outputs
+
+PASS: five request-count combinations, direct Rider Requests and Bill Requests navigation, acknowledged bills remain in inbox, counts update without page navigation, 40 responsive header checks, role restrictions, offline warning, native notification owner retained (Chromium/mock bridge).
+PASS: 13 source guards: durable claim before posting, no receipt expiry, single alert presentation, native-only event owner, legacy bill repeat forced off, Admin kitchen routing retained
+
+Existing source verification suite (exit 0)
+PASS: 39 RemotePolicy assertions (actual class)
+PASS: 21 RemoteAccess assertions (actual class, mocked Android preferences and transport)
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles)
+PASS: 30 Settlement166 checks (actual server logic, in-memory DB/payment boundary doubles)
+PASS: 34 dynamic payment and advanced settlement assertions (actual logic, in-memory storage/payment doubles)
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles)
+PASS: 29 v1.4.4 history/export/staff delivery assertions (boundary doubles)
+PASS: 31 Workflow163 assertions (actual policy and DriverOps; in-memory boundaries)
+PASS: 28 Customer address assertions (actual Customers, in-memory DB boundary)
+PASS: 27 pickup / print profile assertions (JVM stubs)
+PASS: 27 customer management assertions (actual logic, in-memory DB boundary)
+PASS: 7 XLSX round-trip/security assertions (real ZIP/XML, JSON boundary double)
+PASS: 10 WhatsApp receipt text assertions (actual formatter, payment/render boundary doubles)
+PASS: 501 receipt migration, layout, quantities, currency and accounting assertions (actual model; label/date boundary doubles)
+PASS: 709 kitchen migration, state warnings, row counts, quantities, notes, calibration and no-price assertions
+PASS: actual new Java model classes with in-memory Android/JSON boundary doubles: grants, bulk eligibility and revision/idempotency, settled product totals/filter, session list/revoke/retry protection
+PASS: 2272 actual Java catalog/price/display model assertions (in-memory JSON/storage doubles)
+PASS: 57 actual Java audit helper assertions (JSON boundary double; real SHA-256, PBKDF2/AES-GCM, input, counters, restore metadata, money rules)
+PASS: actual Java payment math, exact cash, change, partial cash, bKash and invalid amounts
+PASS: 1269 actual alert journal/profile/recipient/receipt assertions (in-memory Android/JSON boundary doubles)
+PASS: SQLite replacement transaction, FK failure rollback including sessions, successful restore revokes session, business reset preserves users/menu/settings (desktop model, not native execution)
+PASS: actual bulk SQL >100 jobs, repeat idempotence, SENDING/history/payment preservation; role and confirmation guards source-checked
+PASS: simultaneous active-table inserts on two SQLite connections; one committed, one rejected
+PASS: v5 → v6 users migration SQL preserves orders, users, pending, sessions and operation IDs; new MENU_DISPLAY role; FK/integrity (desktop SQLite)
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+PASS: workflow event keys, 100 repeat polls, simulated ledger reload, new revision, one-time bill alerts
+PASS: monitor inbox one event, 100 repeated snapshots, offline/reconnect, clear, modified revision, ready and removal
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards, updated schema and legacy/restaurant records coexist (desktop model)
+Java syntax parsed: 80 files (not typechecked)
+
+APK build attempt
+Install Android SDK Platform 35 and set ANDROID_HOME first.
+build exit=1
+
+Scope: Chromium mock bridge; Java model doubles, Java syntax parsing, desktop SQLite. No native Android build or device test. Final JS-only offline warning change rechecked by Node and UI test.

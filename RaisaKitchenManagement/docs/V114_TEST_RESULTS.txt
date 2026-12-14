@@ -1,0 +1,48 @@
+v1.1.4 current validation
+Java syntax: 38 files (not Android typechecked)
+JavaScript syntax: PASS
+XML syntax: PASS
+21 test scripts passed in this run; desktop SQLite, Java boundary doubles, Chromium mock bridge.
+history_access_test.sh.log
+PASS: actual server Access policy, paid receipt reprint and PDF denied to waiter/kitchen; active waiter bill allowed; individual permissions honored
+order_priority_test.py.log
+PASS: actual order/history SQL priority, >300 active orders, prepaid live orders outside history window; full history retained (state filtering modeled)
+paid_visibility_test.py.log
+PASS: live candidate SQL includes prepaid orders, excludes cancelled; all 12 history records retained.
+print_expiry_test.py.log
+PASS: 60-minute boundary, both printer roles, offline restart, late claim/retry blocked, terminal jobs retained, orders intact
+print_history_test.py.log
+PASS: expiry retains all original payloads, attempts and error text; active/history split and linked retry model
+receipt_queue_test.py.log
+PASS: source queue SQL + SQLite transaction model: all services, print/no print, stale bill cancellation, unchanged KOT/refund, duplicate operation and stale revision rejection
+schema_test.py.log
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+sync_queue_test.py.log
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+table_lifecycle_test.py.log
+PASS: unpaid table uniqueness, release on paid, counter storage by day and transaction rollback (desktop SQLite)
+ui_history_quantity.py.log
+PASS: admin/manager/cashier history and receipt reprint; waiter blocked; manual Bengali quantity, invalid quantity rollback, live total and submit (mock bridge)
+ui_receipt_choices.py.log
+PASS: all services pay/print vs paperless payload; role restrictions, bill revision and settings (mock bridge)
+ui_v102_discovery.py.log
+PASS: automatic discovery on Client tap, single/multiple/no host, old protocol filter, code prompt, manual fallback, re-connect, no camera UI (mock bridge)
+ui_v110_pro.py.log
+PASS: no New Order tab, selected navigation, shift open/close, audit, health, role visibility (mock bridge)
+ui_v111_diagnostics.py.log
+PASS: USB button validation, no-paper printer test payload, invalid IPv4 rejected, diagnostic filter and ZIP action (mock bridge)
+ui_v112_live.py.log
+PASS: active/live sorting, delivery totals and atomic rider payment request, prepaid pickup completion, KOT search, admin display settings, per-waiter grants and table transfer (Chromium mock bridge)
+ui_v113_touch.py.log
+PASS: navigation reorder/save, remote layout refresh, bottom line, icons/size, per-device font, Cash/bKash touch, quick cash, blocked occupied table, transfer confirmation, 360px at 160% text, selected tab, reset draft (mock bridge)
+ui_v114_kot.py.log
+PASS: KOT review, staff actions, old receipt outside recent state, edit/pay, revoked access (Chromium mock)
+v110_drawer_test.py.log
+PASS: drawer expiry does not affect receipt; all original records retained.
+v112_policy_flow_test.sh.log
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+v113_navigation_test.sh.log
+PASS: actual NavigationSettings defaults, reorder, validation, bounds, duplicate/unknown rejection and persistence read (boundary doubles)
+v114_kot_access_test.sh.log
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+Not tested: full Android build, actual hardware/network/printing/restore/production load.

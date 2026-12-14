@@ -1,0 +1,39 @@
+RAISA 1.5.8 (build 72) — Test report
+
+Base: 1.5.7; database schema 6, wire protocol 35 unchanged.
+
+Selected source verification suite (exit 0):
+PASS: 39 RemotePolicy assertions (actual class)
+PASS: 21 RemoteAccess assertions (actual class, mocked Android preferences and transport)
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles)
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles)
+PASS: 29 v1.4.4 history/export/staff delivery assertions (boundary doubles)
+PASS: 21 Customer address assertions (actual Customers, in-memory DB boundary)
+PASS: 27 pickup / print profile assertions (JVM stubs)
+PASS: 27 customer management assertions (actual logic, in-memory DB boundary)
+PASS: 7 XLSX round-trip/security assertions (real ZIP/XML, JSON boundary double)
+PASS: 10 WhatsApp receipt text assertions (actual formatter, payment/render boundary doubles)
+PASS: 501 receipt migration, layout, quantities, currency and accounting assertions (actual model; label/date boundary doubles)
+PASS: 709 kitchen migration, state warnings, row counts, quantities, notes, calibration and no-price assertions
+PASS: actual new Java model classes with in-memory Android/JSON boundary doubles: grants, bulk eligibility and revision/idempotency, settled product totals/filter, session list/revoke/retry protection
+PASS: 2258 actual Java catalog/price/display model assertions (in-memory JSON/storage doubles)
+PASS: v5 → v6 users migration SQL preserves orders, users, pending, sessions and operation IDs; new MENU_DISPLAY role; FK/integrity (desktop SQLite)
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+PASS: workflow event keys, 100 repeat polls, simulated ledger reload, new revision, independent bill reminder timing
+PASS: monitor inbox one event, 100 repeated snapshots, offline/reconnect, clear, modified revision, ready and removal
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards, updated schema and legacy/restaurant records coexist (desktop model)
+Java syntax parsed: 65 files (not typechecked)
+
+Actual asset browser tests with mocked Native bridge:
+Admin settings save: 12 columns and new visual settings PASS.
+24 style/viewport combinations (6 styles × 4 widths/heights), 72 price rows per combination, no grid/card horizontal overflow: PASS.
+1920px: 8, 10, 12 actual columns and safe fit for 1,000,000 requested: PASS.
+Short page rotation (5s) and 10s attention interval with accelerated clock: PASS; unchanged state preserves display, stable price positions, reduced-motion respected; logout removes display.
+Legacy v157 regression: fixed/percentage preview, reset, invalid negative prevention, JSON import confirmation: PASS; 105 price rows at 320x480, 390x844, 1280x720, 1920x1080: PASS; automatic timing, live prices, offline warning, logout: PASS.
+Layout page checks: 500 pages: ['active', 'audit', 'billRequests', 'bulk154', 'customers', 'delivery', 'dining', 'driverOps', 'expenses', 'health', 'history', 'kitchenOps', 'kotSearch', 'menu', 'new', 'orders', 'pickup', 'printHistory', 'productSales154', 'reports', 'sessions154', 'settings', 'shift', 'tables', 'users'] action-group checks: 380 failures: [] JS errors: []
+
+Initial browser regression failed because the old mock returned admin catalog data during a periodic display-state refresh; updated mock to preserve display-only state and reran successfully. Initial timing assertion also required waiting for timer event instead of fixed sleeps.
+Limits: not a native Android integration test. APK compilation, actual TV/mobile WebView, actual printer and live multi-device tests not run. No production stability certification.

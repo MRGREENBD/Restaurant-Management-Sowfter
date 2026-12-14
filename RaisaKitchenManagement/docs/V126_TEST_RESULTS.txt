@@ -1,0 +1,9 @@
+v1.2.6 actual local checks (not APK or hardware tests)
+PASS: 54 custom confirmation combinations; three admin settings saves with live preview; cash cancel sends no payment, confirm print sends exact amount once; long press +/−, update, cancel, zero removal, masked input and back; no native browser dialogs (mock bridge).
+PASS: all six method × print/no-print combinations, full outstanding amount after prior payment for Cash, bKash and Card; Cash tender; bKash reference only; SVG icons (mock bridge)
+PASS: 240 product popup configurations, top-left circular placement, no overlaps, helper font, badge contrast >=4.5:1, 5 custom colors, counts 0/1/3/7/99, reopen, basket edit, product isolation, single-size add (mock Native bridge).
+PASS: 400 Option C layout/contrast configurations from ui_v125_action_grid.py (2 languages, 5 widths, 4 font sizes, 10 themes).
+PASS: node --check app.js.
+PASS: Java syntax parsed 39 files (not typechecked).
+PASS: SQLite schema test: 11 statements, foreign keys, active table uniqueness, operation uniqueness, rollback, quick_check.
+Not tested: Android build, real device touch/WebView, printer, real server/client setting synchronization, actual upgrade/restore. Linux not updated.

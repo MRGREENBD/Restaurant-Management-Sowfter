@@ -1,0 +1,5 @@
+Actual tests in current update:
+PASS 32 Admin menu/layout combinations (Classic/Smart, Bengali/English, Light/Dark, 4 widths), menu search, direct settings, Users tab, 10 staff-role menu checks, menu-display exclusion, removed legacy settings entry (Chromium/mock bridge).
+PASS JavaScript syntax (node --check).
+PASS 23 voice signaling checks and actual Voice174 adapter compilation against boundary doubles (includes previous missing Arrays import fix).
+APK build attempted: blocked by missing Android SDK Platform 35. Actual two-way audio, Android runtime and native device testing remain unverified. No media engine or accounting changes.

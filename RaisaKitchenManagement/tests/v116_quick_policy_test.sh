@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/org/json" "$tmp/android/database/sqlite" "$tmp/com/raisakitchen/management"
+cat > "$tmp/org/json/JSONObject.java" <<'JAVA'
+package org.json; import java.util.*; public class JSONObject {public Map<String,Object> m=new HashMap<>(); public boolean has(String k){return m.containsKey(k);}public Object opt(String k){return m.get(k);} public boolean optBoolean(String k){return optBoolean(k,false);}public boolean optBoolean(String k,boolean d){return m.get(k) instanceof Boolean?(Boolean)m.get(k):d;}public long optLong(String k,long d){return m.get(k) instanceof Number?((Number)m.get(k)).longValue():d;}}
+JAVA
+printf '%s\n' 'package android.database.sqlite; public class SQLiteDatabase {}' > "$tmp/android/database/sqlite/SQLiteDatabase.java"
+cat > "$tmp/com/raisakitchen/management/TestQuick.java" <<'JAVA'
+package com.raisakitchen.management;
+import org.json.*;import android.database.sqlite.SQLiteDatabase;
+class J{static JSONObject obj(Object...a){JSONObject j=new JSONObject();for(int i=0;i<a.length;i+=2)j.m.put((String)a[i],a[i+1]);return j;}static void check(boolean b,String m){if(!b)throw new IllegalArgumentException(m);}static long number(JSONObject j,String k,long min,long max){Object v=j.opt(k);check(v instanceof Integer||v instanceof Long,"integer");long n=((Number)v).longValue();check(n>=min&&n<=max,"range");return n;}}
+class Store{static JSONObject entity(SQLiteDatabase d,String kind,String id){return null;}}
+public class TestQuick{static void yes(boolean b){if(!b)throw new AssertionError();}static void rejects(Runnable r){try{r.run();}catch(IllegalArgumentException e){return;}throw new AssertionError("expected rejection");}public static void main(String[]args){yes(QuickPolicy.payments(null).optBoolean("CARD"));rejects(()->QuickPolicy.paymentSettings(J.obj("CASH",false,"BKASH",false,"CARD",false)));JSONObject methods=QuickPolicy.paymentSettings(J.obj("CASH",true,"CARD",false,"BKASH",true));yes(methods.optBoolean("CASH")&&!methods.optBoolean("CARD"));yes(QuickPolicy.discount(90000,0,12500)==12500);yes(QuickPolicy.discount(90000,1000,0)==9000);yes(QuickPolicy.discount(2000,0,5000)==2000);rejects(()->QuickPolicy.discount(90000,1000,100));JSONObject cfg=QuickPolicy.discountSettings(J.obj("percent",true,"fixed",true,"maxBps",2500));QuickPolicy.checkDiscount(cfg,90000,0,12500,12500);rejects(()->QuickPolicy.checkDiscount(cfg,90000,5000,0,45000));rejects(()->QuickPolicy.checkDiscount(cfg,90000,0,25000,25000));rejects(()->QuickPolicy.checkDiscount(J.obj("percent",false),90000,1000,0,9000));rejects(()->QuickPolicy.discountSettings(J.obj("maxBps",10001)));JSONObject auto=QuickPolicy.discountSettings(J.obj("percent",true,"fixed",true,"maxBps",2000,"autoEnabled",true,"autoBps",1000));yes(auto.optBoolean("autoEnabled")&&auto.optLong("autoBps",0)==1000);rejects(()->QuickPolicy.discountSettings(J.obj("percent",false,"maxBps",2000,"autoEnabled",true,"autoBps",1000)));rejects(()->QuickPolicy.discountSettings(J.obj("percent",true,"maxBps",2000,"autoEnabled",true,"autoBps",3000)));rejects(()->QuickPolicy.discountSettings(J.obj("percent",true,"maxBps",2000,"autoEnabled",true,"autoBps",0)));System.out.println("PASS: actual QuickPolicy class with JSON/storage doubles — enabled payment rules, exact fixed/percentage discount, max and type limits");}}
+JAVA
+javac -d "$tmp" "$tmp"/org/json/*.java "$tmp"/android/database/sqlite/*.java "$tmp"/com/raisakitchen/management/TestQuick.java app/src/main/java/com/raisakitchen/management/QuickPolicy.java
+java -cp "$tmp" com.raisakitchen.management.TestQuick

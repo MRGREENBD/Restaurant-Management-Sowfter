@@ -1,0 +1,53 @@
+RAISA v1.5.7-pro / Build 71 — Test report
+Actual current-turn verification
+
+PASS: 39 RemotePolicy assertions (actual class)
+PASS: 21 RemoteAccess assertions (actual class, mocked Android preferences and transport)
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles)
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles)
+PASS: 29 v1.4.4 history/export/staff delivery assertions (boundary doubles)
+PASS: 21 Customer address assertions (actual Customers, in-memory DB boundary)
+PASS: 27 pickup / print profile assertions (JVM stubs)
+PASS: 27 customer management assertions (actual logic, in-memory DB boundary)
+PASS: 7 XLSX round-trip/security assertions (real ZIP/XML, JSON boundary double)
+PASS: 10 WhatsApp receipt text assertions (actual formatter, payment/render boundary doubles)
+PASS: 501 receipt migration, layout, quantities, currency and accounting assertions (actual model; label/date boundary doubles)
+PASS: 709 kitchen migration, state warnings, row counts, quantities, notes, calibration and no-price assertions
+PASS: actual new Java model classes with in-memory Android/JSON boundary doubles: grants, bulk eligibility and revision/idempotency, settled product totals/filter, session list/revoke/retry protection
+PASS: workflow event keys, 100 repeat polls, simulated ledger reload, new revision, independent bill reminder timing
+PASS: monitor inbox one event, 100 repeated snapshots, offline/reconnect, clear, modified revision, ready and removal
+PASS: actual Java order visibility, 20-minute boundary, legacy ready timestamp, settings retention, role defaults, per-user overrides and restricted paid history (boundary doubles)
+PASS: real KotSearch detail, direct order lookup, staff-only role checks, revoked search/service/history permission and missing order (boundary doubles)
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards, updated schema and legacy/restaurant records coexist (desktop model)
+Java syntax parsed: 65 files (not typechecked)
+
+PASS: 2254 actual Java catalog/price/display model assertions (in-memory JSON/storage doubles)
+PASS: v5 → v6 users migration SQL preserves orders, users, pending, sessions and operation IDs; new MENU_DISPLAY role; FK/integrity (desktop SQLite)
+SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
+PASS: Node JS syntax
+
+[ui_v152_kds]
+PASS: compact monitor, ready-only action, revision, auto remove closed/collected, ready toggle, full view, offline, admin settings, 4 viewport widths (mock Native)
+[ui_v153_selection]
+PASS: normal/explicitly selectable labels, context menu blocked, touch input selection collapsed, keyboard typing preserved (Chromium mock Native)
+[ui_v154]
+PASS: bulk pickup/delivery preview + confirmation + revision payload; product totals, sorting, filters; session revoke and polling login reset; per-user new permission visibility (mock Native browser).
+[ui_v155_layout]
+Layout page checks: 500 pages: ['active', 'audit', 'billRequests', 'bulk154', 'customers', 'delivery', 'dining', 'driverOps', 'expenses', 'health', 'history', 'kitchenOps', 'kotSearch', 'menu', 'new', 'orders', 'pickup', 'printHistory', 'productSales154', 'reports', 'sessions154', 'settings', 'shift', 'tables', 'users'] action-group checks: 380 failures: [] JS errors: []
+[ui_v156]
+PASS: 80 KDS redraws: allowed, denied, granted again, unknown; no visible prompt when granted/unknown
+PASS: new discount 10%, admin toggle off/on, previous order rate snapshot
+PASS: Admin price controls and discount settings, non-admin action guard
+JS errors: []
+PASS: fixed/percentage preview, reset input, invalid negative prevention, apply request, JSON import preview/confirm (mock bridge)
+PASS: 320x480, 16 pages, all 105 price rows, no grid overflow
+PASS: 390x844, 5 pages, all 105 price rows, no grid overflow
+PASS: 1280x720, 6 pages, all 105 price rows, no grid overflow
+PASS: 1920x1080, 4 pages, all 105 price rows, no grid overflow
+PASS: automatic timed animation and page rotation with accelerated clock
+PASS: display-only UI, price positions stable during animation, live updated price, offline warning, logout removes board
+
+APK build attempt: Install Android SDK Platform 35 and set ANDROID_HOME first.
+
+Limits: mock-native browser and model tests are not physical Android testing. Full native Android SDK compile, actual database transaction and migration on Android, SAF file picker, native printer, encrypted restore, full-screen device behavior and real LAN/client sync remain unverified. Historical test scripts not all executed.

@@ -1,0 +1,17 @@
+PASS: 39 RemotePolicy assertions (actual class)
+PASS: 21 RemoteAccess assertions (actual class, mocked Android preferences and transport)
+PASS: 68 DriverOps assertions (actual class; SQLite, JSON, Engine payment boundary doubles)
+PASS: 19 CatalogOps assertions (actual class; in-memory doubles)
+PASS: 29 v1.4.4 history/export/staff delivery assertions (boundary doubles)
+PASS: 21 Customer address assertions (actual Customers, in-memory DB boundary)
+PASS: 27 pickup / print profile assertions (JVM stubs)
+PASS: 27 customer management assertions (actual logic, in-memory DB boundary)
+PASS: 7 XLSX round-trip/security assertions (real ZIP/XML, JSON boundary double)
+PASS: actual queue SQL skips 25 rejected rows, FIFO and scope isolation
+PASS: retired UI/handlers absent, old requests gated before replay, version/cache guards, unchanged schema and legacy/restaurant records coexist (desktop model)
+Java syntax parsed: 56 files (not typechecked)
+PASS: 10 WhatsApp receipt text assertions (actual formatter, payment/render boundary doubles)
+PASS: whole size card hold, direct numeric input, right click, zero removes, F2/Enter, independent quantities and mouse tooltip (mock Native bridge)
+PASS: phone-only customer form, compact customer list, original actions, expand persistence, single/multi, filters, 7 styles, status settings, 40 viewport/theme checks (mock native bridge)
+Initial stale protocol assertion updated to match protocol 35/build 62; quantity UI test menu selector updated to match existing minimal header. Both subsequent runs passed.
+Android SDK / Gradle unavailable. No APK, physical printer, real WhatsApp or network test. Java syntax is not Java type checking.
