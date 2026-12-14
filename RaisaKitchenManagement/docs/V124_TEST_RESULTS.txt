@@ -1,6 +1,0 @@
-PASS: 240 product popup configurations, top-left circular placement, no overlaps, helper font, badge contrast >=4.5:1, 5 custom colors, counts 0/1/3/7/99, reopen, basket edit, product isolation, single-size add (mock Native bridge).
-PASS: 24 dropdown selections across English/Bangla, global duplicate-trigger checks, expense save payload, table/product/payment grids.
-PASS: 200 payment layout combinations (5 widths × 4 font sizes × 10 themes), full-width stacked actions, no wrapping/overflow, exact and change calculations, noncash visibility, 10-theme selected/unselected size text contrast >=4.5:1, 5 custom colors, repeated taps (mock Native bridge).
-SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
-PASS: JavaScript syntax
-Not tested: Android APK compilation, actual device WebView, physical printer or Android/Linux integration.

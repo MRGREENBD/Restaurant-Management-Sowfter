@@ -1,7 +1,0 @@
-PASS: JavaScript syntax
-PASS: 120 payment label configurations (2 languages × 3 widths × 2 text sizes × 10 themes); 2360 rendered label checks including settings, theme, navigation, size and discount dialogs.
-PASS: 200 payment layout combinations (5 widths × 4 font sizes × 10 themes), full-width stacked actions, no wrapping/overflow, exact and change calculations, noncash visibility, 10-theme selected/unselected size text contrast >=4.5:1, 5 custom colors, repeated taps (mock Native bridge).
-PASS: hidden noncash amount and bKash-only reference, cash-only presets, split method change, role navigation save, More access, collapse, 360px/160%, dialog text contrast in all ten themes, Ctrl-wheel prevention (mock bridge).
-PASS: full outstanding amount after prior payment for Cash, bKash and Card; Cash tender; bKash reference only; SVG icons (mock bridge)
-SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
-Scope: Android source; browser mock bridge and SQLite, not a built APK or on-device test. The global styles cover shared components; the test matrix samples payment, navigation, settings, theme picker, product and discount labels. Other real data/role combinations may require further testing. Linux not rebuilt.

@@ -1,8 +1,0 @@
-PASS: 400 Option C layout/contrast configurations (2 languages, 5 widths, 4 font sizes, 10 themes), 2+3 tiles, minimum 48px height, Cash/bKash/Card controls, finance dialog actions, print preference and cancellation visibility (mock bridge).
-PASS: all six method × print/no-print combinations, full outstanding amount after prior payment for Cash, bKash and Card; Cash tender; bKash reference only; SVG icons (mock bridge)
-PASS: 240 product popup configurations, top-left circular placement, no overlaps, helper font, badge contrast >=4.5:1, 5 custom colors, counts 0/1/3/7/99, reopen, basket edit, product isolation, single-size add (mock Native bridge).
-PASS: 200 payment layout combinations (5 widths × 4 font sizes × 10 themes), full-width action grid rows, no wrapping/overflow, exact and change calculations, noncash visibility, 10-theme selected/unselected size text contrast >=4.5:1, 5 custom colors, repeated taps (mock Native bridge).
-PASS: 24 dropdown selections across English/Bangla, global duplicate-trigger checks, expense save payload, table/product/payment grids.
-SQL schema: 11 statements; foreign keys, active table uniqueness, operation uniqueness, rollback and quick_check PASS
-PASS: JavaScript syntax
-Not tested: APK compilation, physical Android WebView/device/printer, Android/Linux integration. Chromium UI uses mock bridge.

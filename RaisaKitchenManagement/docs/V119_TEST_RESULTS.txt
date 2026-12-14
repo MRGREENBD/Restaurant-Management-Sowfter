@@ -1,9 +1,0 @@
-v1.1.9 — final approved Android UI (also shared by Linux)
-Executed in this environment:
-PASS Chromium mock bridge: ui_v119_cross_platform.py — hidden noncash amount, bKash-only reference, cash presets, split method, role navigation, More access, collapse, 360px/160%, ten-theme dialog text contrast and Ctrl-wheel prevention.
-PASS Chromium mock bridge: ui_v119_final_pay.py — outstanding 650 after 200 already paid on 850, all methods; cash tender 1000, bKash ref, no Card ref; SVG icon.
-PASS Chromium mock bridge: ui_v117_payment_colors.py — computed selected payment colors and white text/checkmarks across all ten themes and custom accent; split selection and stale input clearing.
-PASS Chromium mock bridge: ui_v116_quick.py — settings, payment toggle, 160% font, repeated size taps, basket, fixed/percent discount and payload.
-PASS Java parse: 39 source files (syntax only, NOT Android compilation).
-PASS Node JS syntax; SQLite schema_test.py; receipt_queue_test.py transaction model; v116_quick_policy_test.sh (QuickPolicy with doubles).
-Limitations: no Android SDK/Gradle installed here. APK not built. Physical Android gestures/insets, printer, Wi-Fi, cross-platform connectivity, backup restore and extended load tests not verified. Tests are not certification. Default home tabs apply only when no saved home preferences exist. Existing chosen theme and database preserved. Split/refund dialogs still accept amounts because they represent explicitly selected portions or refunds, not standard full-balance payment.

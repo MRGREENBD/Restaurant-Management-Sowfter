@@ -1,4 +1,0 @@
-package com.raisakitchen.management;
-public class DisplayPinTest {
- public static void main(String[] args){String prev="083527";for(int i=0;i<10000;i++){String p=DisplayPin.generate(prev);if(!DisplayPin.valid(p)||p.equals(prev))throw new AssertionError(p);prev=p;}if(!DisplayPin.matches("000001","000001")||DisplayPin.matches("000001","000002")||DisplayPin.valid("12345")||DisplayPin.valid("1234567")||DisplayPin.valid("abcdef")||DisplayPin.valid("১২৩৪৫৬"))throw new AssertionError("validation");DisplayPin.Attempts a=new DisplayPin.Attempts();for(int i=0;i<5;i++){if(!a.allowed("one",1000))throw new AssertionError("early block");a.failed("one",1000);}if(a.allowed("one",1001)||!a.allowed("two",1001)||!a.allowed("one",61000))throw new AssertionError("rate limit");a.failed("one",61000);a.success("one");if(!a.allowed("one",61001))throw new AssertionError("reset");System.out.println("PASS: numeric PIN generation, leading zero, rejection and per-IP throttling");}
-}

@@ -1,1 +1,0 @@
-package android.database; import java.util.*; public class Cursor implements AutoCloseable { private final Iterator<String> rows; private String value; public Cursor(List<String> r){rows=r.iterator();} public boolean moveToNext(){if(!rows.hasNext())return false;value=rows.next();return true;} public String getString(int i){return value;} public void close(){} }

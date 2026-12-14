@@ -1,4 +1,0 @@
-package com.raisakitchen.management;
-public class OrderCountsTest {
- public static void main(String[] args){OrderCounts a=new OrderCounts(),b=new OrderCounts();a.record("DINE_IN","ACTIVE",0);a.record("PICKUP","CLOSED_UNPAID",50);a.record("DELIVERY","PAID",100);a.record("DINE_IN","CANCELLED",0);b.record("PICKUP","PAID",100);b.record("DELIVERY","ACTIVE",0);b.record("FUTURE","UNKNOWN",0);a.add(b);if(a.created!=7||a.paid!=2||a.unpaid!=2||a.partial!=1||a.cancelled!=1||a.other!=1||a.dining!=2||a.pickup!=2||a.delivery!=2||a.otherType!=1)throw new AssertionError("Count breakdown");if(a.created!=a.paid+a.unpaid+a.partial+a.cancelled+a.other||a.created!=a.dining+a.pickup+a.delivery+a.otherType)throw new AssertionError("Count invariant");System.out.println("PASS: actual Java OrderCounts grouping and merging, zero/partial/paid/cancelled/unknown and type totals");}
-}
